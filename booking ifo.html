@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>🚀 SMART TICKET RWANDA - Mobile Money Booking</title>
+    
+    <!-- Font Awesome Icons 6 (FREE) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b2f4e 0%, #124e6b 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .circle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            animation: float 20s infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); }
+            50% { transform: translateY(-50px) translateX(30px); }
+        }
+
+        /* Main Container */
+        .smart-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ===== HEADER SECTION ===== */
+        .hero {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 48px 48px 48px 48px;
+            padding: 30px 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.2);
+            box-shadow: 0 25px 50px -10px rgba(0,0,0,0.3);
+            animation: slideDown 0.8s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 i {
+            color: #ffd966;
+            margin-right: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-tagline {
+            display: flex;
+            gap: 30px;
+            color: rgba(255,255,255,0.9);
+            font-size: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-tagline i {
+            color: #ffd966;
+            margin-right: 8px;
+        }
+
+        /* ===== MAIN GRID ===== */
+        .booking-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .booking-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== DESTINATION CARD ===== */
+        .destination-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeInLeft 0.8s ease;
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2f4e;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title i {
+            background: #0b2f4e;
+            color: white;
+            padding: 12px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+        }
+
+        .destination-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .dest-card {
+            background: white;
+            border: 2px solid #eef2f6;
+            border-radius: 24px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dest-card:hover {
+            border-color: #0b2f4e;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(11, 47, 78, 0.15);
+        }
+
+        .dest-card.active {
+            border: 3px solid #0b2f4e;
+            background: linear-gradient(145deg, #f8fbff, white);
+            box-shadow: 0 10px 25px rgba(11, 47, 78, 0.2);
+        }
+
+        .dest-card.active::before {
+            content: '✓';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.5rem;
+            color: #0b2f4e;
+            font-weight: 800;
+        }
+
+        .dest-city {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #0b2f4e;
+            margin-bottom: 8px;
+        }
+
+        .dest-route {
+            font-size: 1rem;
+            color: #5a6d7e;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dest-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #27ae60;
+            display: flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .dest-price small {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #7f8c8d;
+        }
+
+        .dest-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #eef2f6;
+            padding: 8px 12px;
+            border-radius: 30px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #2c3e50;
+        }
+
+        /* ===== PAYMENT PANEL ===== */
+        .payment-panel {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 35px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            animation: fadeInRight 0.8s ease;
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .mobile-money {
+            background: linear-gradient(145deg, #f6f9fc, white);
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid #e0e9f0;
+        }
+
+        .operator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .operator-btn {
+            background: white;
+            border: 2px solid #dde4ea;
+            border-radius: 20px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1e2b3a;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .operator-btn i {
+            font-size: 1.6rem;
+        }
+
+        .operator-btn.active {
+            border-color: #27ae60;
+            background: #e8f5e9;
+            color: #27ae60;
+        }
+
+        .operator-btn.mtn i { color: #ffc107; }
+        .operator-btn.airtel i { color: #e63946; }
+
+        .phone-input {
+            width: 100%;
+            padding: 18px 20px;
+            font-size: 1.2rem;
+            border: 2px solid #dde4ea;
+            border-radius: 20px;
+            margin: 15px 0;
+            background: white;
+            transition: all 0.3s;
+        }
+
+        .phone-input:focus {
+            border-color: #0b2f4e;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(11,47,78,0.1);
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 22px;
+            background: linear-gradient(145deg, #27ae60, #219a52);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 15px 30px rgba(39, 174, 96, 0.4);
+            margin-top: 20px;
+        }
+
+        .pay-btn:hover {
+            transform: scale(1.02);
+            background: linear-gradient(145deg, #219a52, #1e8b49);
+            box-shadow: 0 20px 40px rgba(39, 174, 96, 0.5);
+        }
+
+        .pay-btn i {
+            animation: ring 2s infinite;
+        }
+
+        @keyframes ring {
+            0%, 100% { transform: rotate(0); }
+            20%, 60% { transform: rotate(15deg); }
+        }
+
+        /* ===== TICKET AREA ===== */
+        .ticket-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 40px;
+            padding: 35px;
+            margin-top: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ticket-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border-radius: 30px;
+            padding: 30px;
+            border-left: 8px solid #0b2f4e;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .ticket-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .ticket-code {
+            background: #0b2f4e;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ticket-valid {
+            background: #ffd966;
+            color: #0b2f4e;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+
+        .ticket-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .info-item {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 20px;
+        }
+
+        .info-label {
+            font-size: 0.8rem;
+            color: #5a6d7e;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        .info-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #0b2f4e;
+        }
+
+        .qr-simulation {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            display: inline-block;
+            border: 2px dashed #0b2f4e;
+        }
+
+        .empty-ticket {
+            text-align: center;
+            padding: 50px;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+
+        .empty-ticket i {
+            font-size: 4rem;
+            color: #d5dbdb;
+            margin-bottom: 20px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2rem; }
+            .ticket-info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="animated-bg" id="bgAnimation"></div>
+
+    <div class="smart-container">
+        
+        <!-- ===== HERO SECTION ===== -->
+        <div class="hero">
+            <h1>
+                <i class="fas fa-ticket-alt"></i> SMART TICKET RWANDA
+            </h1>
+            <div class="hero-tagline">
+                <span><i class="fas fa-map-marker-alt"></i> 6+ Destinations</span>
+                <span><i class="fas fa-mobile-alt"></i> MTN / Airtel Money</span>
+                <span><i class="fas fa-bolt"></i> Tiketi mu masegonda</span>
+                <span><i class="fas fa-shield-alt"></i> 100% Secure</span>
+            </div>
+        </div>
+
+        <!-- ===== MAIN BOOKING GRID ===== -->
+        <div class="booking-grid">
+            
+            <!-- LEFT: DESTINATIONS -->
+            <div class="destination-panel">
+                <div class="section-title">
+                    <i class="fas fa-bus"></i> Hitamo Aho Ugiye
+                </div>
+                
+                <div class="destination-list" id="destContainer">
+                    <!-- DYNAMIC DESTINATIONS WILL BE INJECTED HERE -->
+                </div>
+
+                <div style="background: #eef2f6; padding: 20px; border-radius: 24px; margin-top: 10px;">
+                    <i class="fas fa-clock" style="color: #0b2f4e; margin-right: 10px;"></i>
+                    <span style="font-weight: 600;">Ingendo zitangira buri saha 00 na 30</span>
+                </div>
+            </div>
+
+            <!-- RIGHT: PAYMENT PANEL -->
+            <div class="payment-panel">
+                <div class="section-title">
+                    <i class="fas fa-mobile-alt"></i> Ishyura Mobile Money
+                </div>
+
+                <div class="mobile-money">
+                    <h3 style="margin-bottom: 15px; color: #0b2f4e;">💰 Igiciro cy'urugendo:</h3>
+                    <div style="font-size: 2.8rem; font-weight: 800; color: #27ae60; margin-bottom: 25px;" id="displayPrice">
+                        0 Frw
+                    </div>
+                    
+                    <div style="font-size: 1rem; color: #2c3e50; margin-bottom: 15px;">
+                        <i class="fas fa-check-circle" style="color: #27ae60;"></i> Hitamo operator:
+                    </div>
+                    
+                    <div class="operator-grid">
+                        <div class="operator-btn mtn active" id="mtnBtn">
+                            <i class="fas fa-wallet"></i> MTN Money
+                        </div>
+                        <div class="operator-btn airtel" id="airtelBtn">
+                            <i class="fas fa-mobile"></i> Airtel Money
+                        </div>
+                    </div>
+
+                    <input type="text" class="phone-input" id="phoneNumber" placeholder="📱 078X XXX XXX" value="0788123456">
+                    
+                    <div style="display: flex; justify-content: space-between; margin: 15px 0; color: #34495e;">
+                        <span><i class="fas fa-shield-alt"></i> Transaction secure</span>
+                        <span><i class="fas fa-bolt"></i> Instant payment</span>
+                    </div>
+
+                    <button class="pay-btn" id="payButton">
+                        <i class="fas fa-lock"></i> ISHYURA NONOHA
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TICKET DISPLAY SECTION ===== -->
+        <div class="ticket-section" id="ticketSection">
+            <div class="section-title">
+                <i class="fas fa-qrcode"></i> ITIKE YAWE YU RUGENDO
+            </div>
+            
+            <div id="ticketContainer">
+                <!-- DYNAMIC TICKET WILL BE INJECTED HERE -->
+                <div class="empty-ticket">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Nta tiketi ikiriho</h3>
+                    <p>Hitamo aho ugiye ushyure, utiketi iva ako kanya!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===========================================
+        // SMART TICKET SYSTEM - FULL VERSION
+        // ===========================================
+
+        // ---------- 1. DATABASE ----------
+        const destinations = [
+            { id: 1, from: 'Kigali', to: 'Musanze', price: 3500, time: '1h 30min', distance: '65km', icon: 'fa-mountain' },
+            { id: 2, from: 'Kigali', to: 'Huye', price: 3200, time: '2h 00min', distance: '95km', icon: 'fa-university' },
+            { id: 3, from: 'Kigali', to: 'Rubavu', price: 4000, time: '3h 00min', distance: '150km', icon: 'fa-water' },
+            { id: 4, from: 'Kigali', to: 'Rusizi', price: 5000, time: '4h 30min', distance: '210km', icon: 'fa-tree' },
+            { id: 5, from: 'Kigali', to: 'Nyagatare', price: 3800, time: '2h 30min', distance: '130km', icon: 'fa-tractor' },
+            { id: 6, from: 'Kigali', to: 'Karongi', price: 4500, time: '3h 30min', distance: '165km', icon: 'fa-ship' }
+        ];
+
+        // ---------- 2. STATE MANAGEMENT ----------
+        let selectedDestination = destinations[0]; // Default
+        let selectedOperator = 'MTN';
+        let currentTicket = null;
+        let ticketCounter = 0;
+
+        // ---------- 3. RENDER DESTINATIONS ----------
+        function renderDestinations() {
+            const container = document.getElementById('destContainer');
+            container.innerHTML = '';
+            
+            destinations.forEach(dest => {
+                const card = document.createElement('div');
+                card.className = `dest-card ${selectedDestination?.id === dest.id ? 'active' : ''}`;
+                card.setAttribute('data-id', dest.id);
+                card.onclick = () => selectDestination(dest);
+                
+                card.innerHTML = `
+                    <div class="dest-city">
+                        <i class="fas ${dest.icon}" style="margin-right: 8px;"></i> 
+                        ${dest.to}
+                    </div>
+                    <div class="dest-route">
+                        <i class="fas fa-arrow-right"></i> ${dest.from} → ${dest.to}
+                    </div>
+                    <div class="dest-price">
+                        ${dest.price.toLocaleString()} <small>Frw</small>
+                    </div>
+                    <div class="dest-time">
+                        <i class="fas fa-clock"></i> ${dest.time}
+                        <span style="margin-left: 8px;"><i class="fas fa-road"></i> ${dest.distance}</span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+            
+            // Update price display
+            updatePriceDisplay();
+        }
+
+        // ---------- 4. SELECT DESTINATION ----------
+        function selectDestination(dest) {
+            selectedDestination = dest;
+            renderDestinations(); // Re-render to show active state
+        }
+
+        // ---------- 5. UPDATE PRICE DISPLAY ----------
+        function updatePriceDisplay() {
+            const priceEl = document.getElementById('displayPrice');
+            if (selectedDestination) {
+                priceEl.textContent = `${selectedDestination.price.toLocaleString()} Frw`;
+                priceEl.style.animation = 'bounce 0.3s';
+                setTimeout(() => priceEl.style.animation = '', 300);
+            }
+        }
+
+        // ---------- 6. GENERATE UNIQUE TICKET CODE ----------
+        function generateTicketCode() {
+            ticketCounter++;
+            const date = new Date();
+            const year = date.getFullYear().toString().slice(-2);
+            const month = (date.getMonth() + 1).toString().padStart(2, '0');
+            const day = date.getDate().toString().padStart(2, '0');
+            const random = Math.floor(1000 + Math.random() * 9000);
+            return `RW${year}${month}${day}-${ticketCounter.toString().padStart(4, '0')}-${random}`;
+        }
+
+        // ---------- 7. FORMAT TIME (Rwandan Time) ----------
+        function getRwandanTime() {
+            const now = new Date();
+            const options = {
+                timeZone: 'Africa/Kigali',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: false
+            };
+            return now.toLocaleTimeString('en-US', options);
+        }
+
+        // ---------- 8. GENERATE TICKET HTML ----------
+        function generateTicketHTML(ticket) {
+            return `
+                <div class="ticket-card" style="animation: slideIn 0.5s ease;">
+                    <div style="position: absolute; top: 15px; right: 15px; opacity: 0.1; font-size: 6rem; transform: rotate(15deg);">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    
+                    <div class="ticket-header">
+                        <div class="ticket-code">
+                            <i class="fas fa-tag"></i> ${ticket.code}
+                        </div>
+                        <div class="ticket-valid">
+                            <i class="fas fa-check-circle"></i> ACTIVE
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <i class="fas fa-bus" style="font-size: 2.5rem; color: #0b2f4e;"></i>
+                            <div>
+                                <div style="font-size: 0.8rem; color: #5a6d7e;">SMART EXPRESS</div>
+                                <div style="font-size: 1.5rem; font-weight: 700; color: #0b2f4e;">${ticket.from} → ${ticket.to}</div>
+                            </div>
+                        </div>
+                        <div class="qr-simulation">
+                            <i class="fas fa-qrcode" style="font-size: 2.2rem; color: #0b2f4e;"></i>
+                        </div>
+                    </div>
+
+                    <div class="ticket-info-grid">
+                        <div class="info-item">
+                            <div class="info-label">PASSENGER</div>
+                            <div class="info-value"><i class="fas fa-user"></i> ${ticket.phone}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">DEPARTURE TIME</div>
+                            <div class="info-value"><i class="fas fa-clock"></i> ${ticket.time}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">PRICE</div>
+                            <div class="info-value" style="color: #27ae60;">${ticket.price.toLocaleString()} Frw</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; padding-top: 20px; border-top: 2px dashed #dde4ea;">
+                        <span><i class="fas fa-mobile-alt"></i> Paid via ${ticket.operator}</span>
+                        <span style="color: #0b2f4e; font-weight: 600;">
+                            <i class="fas fa-calendar"></i> ${ticket.date}
+                        </span>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ---------- 9. PROCESS PAYMENT & CREATE TICKET ----------
+        function processPayment() {
+            // Validation
+            if (!selectedDestination) {
+                alert('❌ Hitamo aho ugiye mbere!');
+                return;
+            }
+
+            const phone = document.getElementById('phoneNumber').value.trim();
+            if (!phone || phone.length < 10) {
+                alert('📱 Injiza numero ya telephone yuzuye!');
+                return;
+            }
+
+            // Create new ticket
+            const now = new Date();
+            const ticket = {
+                code: generateTicketCode(),
+                from: selectedDestination.from,
+                to: selectedDestination.to,
+                price: selectedDestination.price,
+                time: selectedDestination.time,
+                phone: phone,
+                operator: selectedOperator,
+                date: now.toLocaleDateString('rw-RW', { 
+                    day: 'numeric', 
+                    month: 'long', 
+                    year: 'numeric',
+                    timeZone: 'Africa/Kigali'
+                }),
+                timestamp: now.toISOString()
+            };
+
+            currentTicket = ticket;
+
+            // Render ticket
+            const container = document.getElementById('ticketContainer');
+            container.innerHTML = generateTicketHTML(ticket);
+
+            // Success animation + sound simulation
+            alert(`✅ TIKETI YEMEJWE!\n\nKode: ${ticket.code}\nAho ugiye: ${ticket.to}\nIgiciro: ${ticket.price} Frw\n\nIyoherejwe kuri ${phone}`);
+
+            // Update UI
+            document.getElementById('phoneNumber').value = '';
+        }
+
+        // ---------- 10. INITIALIZE APP ----------
+        function initApp() {
+            // Render destinations
+            renderDestinations();
+            
+            // Set default active operator (MTN)
+            document.getElementById('mtnBtn').classList.add('active');
+            document.getElementById('airtelBtn').classList.remove('active');
+
+            // ---------- EVENT LISTENERS ----------
+            
+            // Operator selection
+            document.getElementById('mtnBtn').addEventListener('click', function() {
+                this.classList.add('active');
+                document.getElementById('airtelBtn').classList.remove('active');
+                selectedOperator = 'MTN';
+            });
+
+            document.getElementById('airtelBtn').addEventListener('click', function() {
+                this.classList.add('active');
+                document.getElementById('mtnBtn').classList.remove('active');
+                selectedOperator = 'AIRTEL';
+            });
+
+            // Pay button
+            document.getElementById('payButton').addEventListener('click', processPayment);
+
+            // Phone input formatting
+            document.getElementById('phoneNumber').addEventListener('input', function(e) {
+                let val = e.target.value.replace(/\D/g, '');
+                if (val.length > 0) {
+                    if (val.startsWith('250')) val = '0' + val.slice(3);
+                    if (val.length > 10) val = val.slice(0, 10);
+                    e.target.value = val;
+                }
+            });
+
+            // Create animated background circles
+            const bg = document.getElementById('bgAnimation');
+            for (let i = 0; i < 15; i++) {
+                const circle = document.createElement('div');
+                circle.className = 'circle';
+                const size = Math.random() * 300 + 50;
+                circle.style.width = `${size}px`;
+                circle.style.height = `${size}px`;
+                circle.style.left = `${Math.random() * 100}%`;
+                circle.style.top = `${Math.random() * 100}%`;
+                circle.style.animationDelay = `${Math.random() * 10}s`;
+                circle.style.animationDuration = `${Math.random() * 15 + 10}s`;
+                bg.appendChild(circle);
+            }
+        }
+
+        // Start app when page loads
+        window.onload = initApp;
+    </script>
+   <center> <h1>developed by kamanzi dieu merci</h1></center>
+</body>
+</html>
